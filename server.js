@@ -1,6 +1,6 @@
 const http = require('http');
 const fs = require('fs').promises;
-const fs1 = require('fs');
+const { createReadStream } = require('fs');
 const path = require('path');
 const PORT = 3000;
 const estensioni = {
@@ -37,7 +37,7 @@ async function load(url, response) {
     if (info) {
         response.writeHead(200, { 'Content-Type': info[0]['Content-Type'] });
         const filePath = path.join(__dirname, info[1], url);
-        const readStream = fs1.createReadStream(filePath);
+        const readStream = createReadStream(filePath);
 
         readStream.on('error', function (error) {
 
